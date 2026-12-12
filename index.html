@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;S – резултати</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--gold:#C5A065;--gold2:#B39152;
+--bg:light-dark(#F9F5F2,#0B0B0B);--card:light-dark(#FFFFFF,#161616);--ink:light-dark(#1F2121,#F9F5F2);
+--body:light-dark(#626C71,#C9C3BC);--muted:light-dark(#888888,#8E8A86);--line:light-dark(#E8E1DA,rgba(249,245,242,.12));
+--good:light-dark(#3E8E41,#7CC47F);--warn:light-dark(#B26A00,#E8A54B);
+--s-meta:#C5A065;--s-google:light-dark(#0B0B0B,#F9F5F2);--s-ai:light-dark(#6B4423,#B07E55);--s-social:light-dark(#E3A9B0,#D9939D);--s-direct:light-dark(#E2D3BF,#6E6152);--s-other:light-dark(#B8ADA2,#4A4540)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--ink);margin:0;font-weight:500;line-height:1.2}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{background:#0B0B0B;color:#F9F5F2;padding:20px 0 0}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center}
+.brand img{width:64px;height:64px;flex:none}
+.brand h1{color:#fff;font-size:clamp(24px,5vw,36px);font-weight:400}
+.brand p{margin:2px 0 0;color:#C9C3BC;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chip{flex:none;font:500 13px Montserrat,sans-serif;color:#F9F5F2;background:transparent;border:1px solid rgba(249,245,242,.3);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0B0B0B}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.tab{flex:none;font:600 14px Montserrat,sans-serif;color:#C9C3BC;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:48px;cursor:pointer;text-decoration:none}
+.tab[aria-selected=true]{color:#fff;border-color:var(--gold)}
+.chips>:first-child,.tabs>:first-child{margin-left:auto}.chips>:last-child,.tabs>:last-child{margin-right:auto}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding:24px 0 40px}
+section[hidden]{display:none}
+.lead{font-family:Lora,Georgia,serif;font-size:clamp(24px,4.6vw,38px);line-height:1.15;color:var(--ink);margin:4px auto 20px;max-width:30ch;text-align:center;text-wrap:balance}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.kpi b{display:block;font:500 clamp(28px,6vw,38px)/1.1 Lora,Georgia,serif;color:var(--ink)}
+.kpi span{display:block;font-size:13px;color:var(--body);margin-top:6px}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.kpi.hero{background:#0B0B0B;border-color:#0B0B0B}.kpi.hero b{color:var(--gold)}.kpi.hero span{color:#E8E1DA}.kpi.hero small{color:#9A948E}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:2px;margin-top:8px}
+.ok{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.wt{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.na{color:var(--muted);background:color-mix(in srgb,var(--muted) 12%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 16px;margin-bottom:16px}
+.card h2{font-size:clamp(20px,3.6vw,26px);margin-bottom:4px}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid2>.card{margin-bottom:0}
+.stack-gap{display:grid;gap:16px;margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:12px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.days{display:flex;align-items:flex-end;gap:4px;height:200px;border-bottom:1px solid var(--line);position:relative}
+.day{flex:1;display:flex;flex-direction:column-reverse;height:100%;cursor:pointer}
+.day .seg{width:100%}
+.day .seg:last-child{border-radius:2px 2px 0 0}
+.dlabels{display:flex;gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+.dlabels span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.rows{display:grid;gap:12px}
+.row .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--ink);margin-bottom:4px}
+.row .lab em{font-style:normal;font-weight:600}
+.track{height:12px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:2px;overflow:hidden}
+.fill{height:100%;border-radius:2px}
+.row .lab i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.15))}
+#intent-src .track{height:14px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+#intent-src .fill{box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.15))}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sv{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:14px;background:var(--card)}
+.sv h3{font-size:19px;margin-bottom:10px}
+.sv dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:14px}
+.sv dt{color:var(--body)}.sv dd{margin:0;font-weight:600;color:var(--ink);text-align:right}
+.sv p{font-size:12px;color:var(--muted);margin:10px 0 0}
+ol.notes{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--ink)}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.fstep .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--ink)}
+.fstep .bar{height:28px;background:var(--gold);border-radius:2px;min-width:3px}
+.fstep small{font-size:12px;color:var(--muted)}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:var(--muted);font-size:12px;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);color:var(--ink)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.gbp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.stars{font:500 34px/1 Lora,serif;color:var(--ink)}.stars span{color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color:var(--muted);text-align:center}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#0B0B0B;color:#F9F5F2;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:4px;max-width:220px;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
+#tip b{color:var(--gold)}
+.empty{color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media(max-width:600px){table{font-size:13px}.days{height:170px;gap:3px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="logo.webp" alt="S&amp;S Deluxe Signature Beauty">
+      <div><h1>Резултати на салона</h1><p>S&amp;S Deluxe Signature Beauty · реклама, сайт и Google</p></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Период"></div>
+    <nav class="tabs" role="tablist">
+      <a class="tab" role="tab" href="#overview" id="tab-overview">Накратко</a>
+      <a class="tab" role="tab" href="#meta" id="tab-meta">Реклама Meta</a>
+      <a class="tab" role="tab" href="#google" id="tab-google">Google и Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="empty" id="loading">Зареждане на данните…</p>
+
+  <section id="overview" hidden>
+    <p class="lead" id="headline"></p>
+    <div class="kpis" id="k-over"></div>
+
+    <div class="card" id="c-days">
+      <h2>Посещения на сайта по дни</h2>
+      <p class="sub" id="days-sub"></p>
+      <div class="days" id="days"></div>
+      <div class="dlabels" id="dlabels"></div>
+      <div class="legend" id="legend"></div>
+      <p class="tag" style="margin:10px 0 0"><b>Директно</b> – хора, които са написали адреса на сайта сами или са дошли от линк без източник: Viber, WhatsApp, SMS, имейл, QR код, запазена отметка.</p>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card" id="c-intent-src">
+        <h2>Кликове за записване</h2>
+        <p class="sub">„Запази час“, телефон и Viber, по източник</p>
+        <div class="rows" id="intent-src"></div>
+      </div>
+      <div class="card" id="c-notes">
+        <h2>Какво да запомним</h2>
+        <p class="sub">Кратък коментар за периода</p>
+        <ol class="notes" id="notes"></ol>
+      </div>
+    </div>
+
+    <div class="card" id="c-ai">
+      <h2>Препоръки от изкуствен интелект</h2>
+      <p class="sub">Когато ChatGPT или отговорите с ИИ в Google (най-отгоре в търсенето) препоръчват салона</p>
+      <div class="kpis" id="ai-k" style="margin:0"></div>
+      <p class="tag" style="margin:10px 0 0">Кликовете от отговорите с ИИ в Google са част от кликовете от Google по-горе.</p>
+    </div>
+
+    <div class="card" id="c-services">
+      <h2>По услуги</h2>
+      <p class="sub">Посещения на страницата на всяка услуга и кликове за записване от нея</p>
+      <div class="svc" id="services"></div>
+    </div>
+
+    <details id="c-limits">
+      <summary>Какво не виждаме</summary>
+      <p><b>Самото записване в Studio 24.</b> Системата за запазване на час не споделя данни, затова броим последната стъпка, която виждаме: клик „Запази час“, телефон или Viber.</p>
+      <p><b>Хората, които отказват бисквитките.</b> Те не се броят нито от Google Analytics, нито от Meta. Пример: търсачката Google отчита <span id="lim-sc"></span> клика към сайта, а Analytics вижда само <span id="lim-ga"></span> посещения от Google. Затова в „посещения на сайта“ добавяме тези от Google, които Analytics не вижда. Хората от другите източници, отказали бисквитките, не могат да се преброят, затова пишем „+“: истинското число е по-високо.</p>
+      <p><b>Малки числа.</b> При 4 € на ден една седмица може да е много различна от следващата. Важна е посоката за няколко седмици.</p>
+    </details>
+  </section>
+
+  <section id="meta" hidden>
+    <p class="lead" id="meta-lead"></p>
+    <div class="kpis" id="k-meta"></div>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card" id="c-funnel">
+        <h2>От рекламата до записването</h2>
+        <p class="sub">Колко хора остават на всяка стъпка</p>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="card" id="c-ads">
+        <h2>Сравнение на рекламите</h2>
+        <p class="sub">Meta сама дава повече бюджет на рекламата, която работи по-добре</p>
+        <div class="ads" id="ads"></div>
+      </div>
+    </div>
+    <details>
+      <summary>Как да четем тези числа</summary>
+      <p><b>Честота</b> – колко пъти средно един човек е видял рекламата. Над 3–4 на седмица рекламата започва да омръзва и трябва нова снимка.</p>
+      <p><b>CTR</b> – процент от хората, които кликват след като видят рекламата. Над 1 % е добре.</p>
+      <p><b>Заявка</b> – клик „Запази час“, телефон или Viber от човек, дошъл от рекламата. Целта е 5 или повече на седмица, на цена под 6 €.</p>
+      <p>Не кликвайте сами върху рекламата: това струва пари и обърква Meta. Сумите са без ДДС.</p>
+    </details>
+  </section>
+
+  <section id="google" hidden>
+    <p class="lead" id="google-lead"></p>
+    <div class="kpis" id="k-search"></div>
+    <div class="card" id="c-sc-days">
+      <h2>Кликове от търсачката Google по дни</h2>
+      <p class="sub">Хора, които са намерили сайта в Google и са кликнали</p>
+      <div class="days" id="scdays"></div>
+      <div class="dlabels" id="sclabels"></div>
+    </div>
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card" id="c-queries">
+        <h2>Какво търсят хората</h2>
+        <p class="sub" id="q-sub"></p>
+        <div class="scroll"><table id="queries"></table></div>
+      </div>
+      <div class="card" id="c-pages">
+        <h2>Страници в Google по услуги</h2>
+        <p class="sub" id="p-sub"></p>
+        <div class="scroll"><table id="pages"></table></div>
+      </div>
+    </div>
+    <div class="card" id="c-gai">
+      <h2>Отговорите с ИИ в Google</h2>
+      <p class="sub">Когато Google показва отговор с изкуствен интелект най-отгоре и дава линк към сайта</p>
+      <div class="kpis" id="gai-k"></div>
+      <div class="scroll"><table id="gai-pages"></table></div>
+    </div>
+    <div class="card" id="c-gbp">
+      <h2>Профил в Google Maps</h2>
+      <p class="sub">Google дава тези данни само по месеци и с 3–4 дни закъснение</p>
+      <div class="gbp" id="gbp"></div>
+    </div>
+    <div class="card" id="c-social">
+      <h2>Instagram и Facebook без реклама</h2>
+      <p class="sub">Хора, дошли от профилите на салона (линк в профила, публикации)</p>
+      <div class="kpis" id="k-social" style="margin:0"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+<div id="tip" role="status"></div>
+
+<script>
+{
+const SRC={meta:'Реклама Meta',google:'Търсачка Google',ai:'ChatGPT и други ИИ',social:'Instagram и Facebook',direct:'Директно',other:'Други сайтове'};
+const SRC_ALL=['meta','google','ai','social','direct','other'];
+let SRC_ORDER=SRC_ALL;
+const SVC={nails:'Маникюр и педикюр',lashes:'Мигли',brows:'Вежди',hair:'Коса',gen:'Начална и други страници'};
+const SVC_ORDER=['nails','lashes','brows','hair','gen'];
+const MON=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+const nf=new Intl.NumberFormat('bg-BG');
+const n=v=>nf.format(v);
+const eur=v=>v.toLocaleString('bg-BG',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:1})+' %';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
+const short=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
+const svcOf=p=>/nails/.test(p)?'nails':/lashes/.test(p)?'lashes':/brows/.test(p)?'brows':/hair/.test(p)?'hair':'gen';
+const qSvc=q=>/маникюр|гел лак|педикюр|нокт/.test(q)?'Маникюр':/вежд/.test(q)&&/миг/.test(q)?'Мигли и вежди':/миг/.test(q)?'Мигли':/вежд/.test(q)?'Вежди':/кос|фризьор|боядис/.test(q)?'Коса':'Име на салона';
+const $=id=>document.getElementById(id);
+let D,R;
+
+function weeks(){
+  const MF=['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
+  const a=pd(D.from),b=pd(D.to),same=a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear();
+  const out=[{key:'all',label:same?MF[a.getMonth()]+' '+a.getFullYear()+' · '+a.getDate()+'–'+b.getDate()+' '+MON[a.getMonth()]:'Всичко · '+short(D.from)+' – '+short(D.to),from:D.from,to:D.to}];
+  if(!same)for(let m=new Date(a.getFullYear(),a.getMonth(),1);m<=b;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+    const f=iso(m<a?a:m),e=new Date(m.getFullYear(),m.getMonth()+1,0),t=iso(e>b?b:e);
+    out.push({key:'m-'+iso(m).slice(0,7),label:MF[m.getMonth()]+' · '+pd(f).getDate()+'–'+pd(t).getDate()+' '+MON[m.getMonth()],from:f,to:t})}
+  let s=pd(D.from);const day=(s.getDay()+6)%7;s=add(s,-day);
+  const end=pd(D.to);
+  while(s<=end){const e=add(s,6);
+    const f=iso(s<pd(D.from)?pd(D.from):s),t=iso(e>end?end:e);
+    const nd=Math.round((pd(t)-pd(f))/864e5)+1,sm=pd(f).getMonth()===pd(t).getMonth();
+    out.push({key:iso(s),label:(sm?pd(f).getDate():short(f))+' – '+short(t)+(nd<7?' ('+nd+(nd===1?' ден':' дни')+')':''),from:f,to:t,wf:iso(s),wt:iso(e)});s=add(s,7)}
+  return out;
+}
+const inR=(d,r)=>d>=r.from&&d<=r.to;
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+
+function agg(r){
+  const tr=D.traffic.filter(x=>inR(x[0],r)),itAll=D.intents.filter(x=>inR(x[0],r)),pv=D.pageviews.filter(x=>inR(x[0],r));
+  const it=itAll.filter(x=>x[2]!=='booking'),bk=itAll.filter(x=>x[2]==='booking');
+  const sc=D.search.daily.filter(x=>inR(x[0],r)),aid=(D.search.ai?.daily||[]).filter(x=>inR(x[0],r));
+  const mw=D.meta.weeks.filter(w=>inR(w.from,r)||inR(w.to,r));
+  const by=(a,k,v)=>a.reduce((o,x)=>(o[k(x)]=(o[k(x)]||0)+v(x),o),{});
+  return{
+    visits:sum(tr,x=>x[3]),visitsBy:by(tr,x=>x[1],x=>x[3]),
+    started:sum(bk,x=>x[4]),
+    intents:sum(it,x=>x[4]),intentsBy:by(it,x=>x[1],x=>x[4]),intentsSvc:by(it,x=>svcOf(x[3]),x=>x[4]),
+    pvSvc:by(pv,x=>svcOf(x[2]),x=>x[3]),metaLand:by(tr.filter(x=>x[1]==='meta'),x=>svcOf(x[2]),x=>x[3]),
+    scClicks:sum(sc,x=>x[1]),scImpr:sum(sc,x=>x[2]),sc,
+    aiClicks:sum(aid,x=>x[1]),aiImpr:sum(aid,x=>x[2]),
+    meta:mw.length?{spend:sum(mw,w=>w.spend),impressions:sum(mw,w=>w.impressions),reach:sum(mw,w=>w.reach),
+      clicks:sum(mw,w=>w.clicks),lpv:sum(mw,w=>w.lpv),leads:sum(mw,w=>w.leads),tests:sum(mw,w=>w.site_leads_tests||0),
+      freq:mw.length===1?mw[0].frequency:sum(mw,w=>w.impressions)/Math.max(1,sum(mw,w=>w.reach)),
+      from:mw[0].from,to:mw[mw.length-1].to,ads:mergeAds(mw)}:null,
+    tr,it
+  };
+}
+function mergeAds(mw){const m={};mw.forEach(w=>w.ads.forEach(a=>{const o=m[a.name]||(m[a.name]={name:a.name,spend:0,impressions:0,clicks:0,lpv:0});o.spend+=a.spend;o.impressions+=a.impressions;o.clicks+=a.clicks;o.lpv+=a.lpv}));return Object.values(m)}
+
+function delta(cur,prev){if(prev==null)return'';const d=cur-prev;if(!prev&&!cur)return'';
+  const s=d>0?'+'+n(d):d<0?'−'+n(-d):'±0';return '<small>'+s+' спрямо предходната седмица</small>'}
+function kpi(v,label,extra='',cls=''){return `<div class="kpi ${cls}"><b>${v}</b><span>${label}</span>${extra}</div>`}
+
+function prevAgg(w){
+  if(!w.wf)return null;
+  const pf=iso(add(pd(w.wf),-7)),pt=iso(add(pd(w.wf),-1));
+  if(pf<D.from)return null;
+  return agg({from:pf,to:pt});
+}
+
+function bars(el,lab,days,stackFn,colorFn,tipFn){
+  const max=Math.max(1,...days.map(d=>sum(stackFn(d),s=>s.v)));
+  el.innerHTML=days.map((d,i)=>`<div class="day" data-i="${i}">${stackFn(d).filter(s=>s.v>0).map(s=>`<div class="seg" style="height:${s.v/max*100}%;background:${colorFn(s.k)}"></div>`).join('')}</div>`).join('');
+  const step=days.length>16?Math.ceil(days.length/8):1;
+  lab.innerHTML=days.map((d,i)=>`<span>${i%step===0?pd(d).getDate():''}</span>`).join('');
+  el.querySelectorAll('.day').forEach(b=>{const show=e=>tip(e,tipFn(days[+b.dataset.i]));b.addEventListener('pointerenter',show);b.addEventListener('pointerdown',show);b.addEventListener('pointerleave',hide)});
+}
+const tipEl=$('tip');
+function tip(e,html){tipEl.innerHTML=html;tipEl.style.opacity=1;const r=tipEl.getBoundingClientRect();
+  let x=e.clientX+12,y=e.clientY-r.height-12;if(x+r.width>innerWidth-8)x=e.clientX-r.width-12;if(x<8)x=8;if(y<8)y=e.clientY+16;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function hide(){tipEl.style.opacity=0}
+addEventListener('scroll',hide,{passive:true});
+
+function dayList(r){const a=[];for(let d=pd(r.from);d<=pd(r.to);d=add(d,1))a.push(iso(d));return a}
+
+function renderOverview(a,p){
+  const s=D.summary||{};
+  const wk=R.key!=='all'&&s.week?s.week[R.key]:null,own=R.key==='all'||!!wk;
+  $('headline').textContent=R.key==='all'?(s.headline||''):(wk?.headline||`${short(R.from)} – ${short(R.to)}: ${n(a.visits)} преброени посещения и ${n(a.intents)} клика за записване`);
+  const pts=R.key==='all'?(s.points||[]):(wk?.points||[]);
+  $('notes').innerHTML=pts.map(t=>`<li>${esc(t)}</li>`).join('');$('c-notes').hidden=!pts.length;
+  const gv=a.visitsBy.google||0,hidden=Math.max(0,a.scClicks-gv),est=a.visits+hidden;
+  $('k-over').innerHTML=
+    kpi(n(est)+'+','посещения на сайта',`<small>${n(a.visits)} преброени (всички източници) + ${n(hidden)} от Google без бисквитки + още от другите източници без бисквитки (не могат да се преброят)</small>`)+
+    kpi(n(a.intents),'кликове за записване',(delta(a.intents,p?.intents)||'<small>„Запази час“, телефон, Viber</small>')+(a.started?`<small>и ${n(a.started)} започнати онлайн записвания (броим ги от 12 дек)</small>`:''),'hero')+
+    kpi(n(a.scClicks),'от тях дошли от Google',`<small>търсачката, безплатно (${n(gv)} от тях са сред преброените)</small>`)+
+    kpi(a.meta?eur(a.meta.spend):'—','разход за реклама',a.meta?`<small>Meta, ${short(a.meta.from)} – ${short(a.meta.to)}, без ДДС</small>`:'<small>рекламата започна на 10 дек</small>');
+  const days=dayList(R);
+  bars($('days'),$('dlabels'),days,
+    d=>SRC_ORDER.map(k=>({k,v:sum(a.tr.filter(x=>x[0]===d&&x[1]===k),x=>x[3])})),
+    k=>`var(--s-${k})`,
+    d=>{const rows=SRC_ORDER.map(k=>[k,sum(a.tr.filter(x=>x[0]===d&&x[1]===k),x=>x[3])]).filter(x=>x[1]);
+      return `<b>${short(d)}</b><br>`+(rows.length?rows.map(([k,v])=>`${SRC[k]}: ${v}`).join('<br>'):'няма посещения')});
+  $('days-sub').textContent=`${n(a.visits)} посещения от хора, приели бисквитките (Google Analytics), по източник`;
+  $('ai-k').innerHTML=kpi(n(a.aiClicks),'клика от отговорите с ИИ в Google',`<small>показан ${n(a.aiImpr)} пъти в тези отговори</small>`)+
+    kpi(n(a.visitsBy.ai||0),'посещения от ChatGPT и др.','<small>приели бисквитките</small>')+
+    kpi(n(a.intentsBy.ai||0),'кликове за записване от ChatGPT и др.','','hero');
+  $('legend').innerHTML=SRC_ORDER.map(k=>`<span><i style="background:var(--s-${k})"></i>${SRC[k]} · ${n(a.visitsBy[k]||0)}</span>`).join('');
+  const mx=Math.max(1,...SRC_ORDER.map(k=>a.intentsBy[k]||0));
+  $('intent-src').innerHTML=SRC_ORDER.map(k=>{const v=a.intentsBy[k]||0;
+    return `<div class="row"><div class="lab"><span><i style="background:var(--s-${k})"></i>${SRC[k]}</span><em>${n(v)}</em></div><div class="track"><div class="fill" style="width:${v?Math.max(3,v/mx*100):0}%;background:var(--s-${k})"></div></div></div>`}).join('')+
+    (a.intents?'':'<p class="empty">Няма кликове за записване в този период.</p>');
+  const scP=D.search.pages.reduce((o,x)=>(o[svcOf(x[0])]=(o[svcOf(x[0])]||0)+x[1],o),{});
+  $('services').innerHTML=SVC_ORDER.map(k=>`<div class="sv"><h3>${SVC[k]}</h3><dl>
+    <dt>Посещения на страниците</dt><dd>${n(a.pvSvc[k]||0)}</dd>
+    <dt>Кликове за записване</dt><dd>${n(a.intentsSvc[k]||0)}</dd>
+    <dt>Кликове от Google</dt><dd>${n(scP[k]||0)}</dd>
+    ${k==='nails'?`<dt>Посещения от рекламата</dt><dd>${n(a.metaLand.nails||0)}</dd>`:''}
+    </dl>${k==='nails'?'<p>Рекламата в момента е само за маникюр.</p>':k==='gen'?'<p>Кликове от началната страница, контакти и „За нас“.</p>':''}</div>`).join('')+
+    `<p class="tag" style="grid-column:1/-1;margin:0">Кликове от Google: ${esc(D.search.pages_period)}, Google не ги дава по дни за отделна страница.</p>`;
+  $('lim-sc').textContent=n(a.scClicks);$('lim-ga').textContent=n(a.visitsBy.google||0);
+}
+
+function st(ok,warn,okT,warnT,midT){return ok?`<span class="badge ok">${okT}</span>`:warn?`<span class="badge wt">${warnT}</span>`:`<span class="badge na">${midT}</span>`}
+
+function renderMeta(a){
+  const m=a.meta;
+  if(!m){$('meta-lead').textContent='Рекламата започна на 10 декември. За този период няма данни.';$('k-meta').innerHTML='';$('funnel').innerHTML='';$('ads').innerHTML='<p class="empty">Няма данни.</p>';return}
+  const ctr=m.impressions?m.clicks/m.impressions*100:0,cpc=m.clicks?m.spend/m.clicks:0,cpl=m.leads?m.spend/m.leads:null;
+  const days=Math.round((pd(m.to)-pd(m.from))/864e5)+1;
+  $('meta-lead').textContent=`${days} ${days===1?'ден':'дни'} реклама: ${n(m.reach)} души я видяха, ${n(m.clicks)} кликнаха към сайта`;
+  $('k-meta').innerHTML=
+    kpi(eur(m.spend),'разход',`<small>${short(m.from)} – ${short(m.to)}, без ДДС</small>`)+
+    kpi(n(m.reach),'души видяха рекламата',`<small>${n(m.impressions)} показвания</small>`)+
+    kpi(m.freq.toLocaleString('bg-BG',{maximumFractionDigits:2}),'честота',st(m.freq<3,m.freq>4,'добре','рекламата омръзва','за наблюдение'))+
+    kpi(n(m.clicks),'кликове към сайта','<small>само кликове по линка</small>')+
+    kpi(pct(ctr),'CTR',st(ctr>=1,ctr<0.8,'много добре','слабо','средно'))+
+    kpi(eur(cpc),'цена на клик',st(cpc<=0.5,cpc>1,'много добре','скъпо','средно'))+
+    kpi(n(m.lpv),'посещения на страницата','<small>приели бисквитките</small>')+
+    kpi(n(m.leads),'заявки от рекламата',days<7?'<span class="badge na">рано за оценка</span>':st(m.leads>=5,m.leads<5,'добре','под целта',''),'hero')+
+    kpi(cpl==null?'—':eur(cpl),'цена на заявка',cpl==null?'<small>още няма заявки</small>':st(cpl<=6,cpl>10,'добре','скъпо','средно'));
+  const steps=[[m.impressions,'Показвания','колко пъти се появи рекламата'],[m.clicks,'Кликове към сайта','докоснаха рекламата'],[m.lpv,'Посещения на страницата','страницата се отвори и бисквитките са приети'],[m.leads,'Заявки','„Запази час“, телефон или Viber']];
+  const mx=Math.max(1,m.impressions),lg=v=>v?Math.max(2,Math.log10(v+1)/Math.log10(mx+1)*100):0;
+  $('funnel').innerHTML=steps.map(([v,l,s])=>`<div class="fstep"><div class="lab"><span>${l}</span><b>${n(v)}</b></div><div class="bar" style="width:${lg(v)}%;${v?"":"min-width:0"}"></div><small>${s}</small></div>`).join('')+
+    (m.tests?`<p class="tag" style="margin:4px 0 0">На сайта има още ${n(m.tests)} заявки на 10 и 11 дек, но това са тестове на екипа и не ги броим.</p>`:'')+
+    '<p class="tag" style="margin:4px 0 0">Ширината на лентите е в логаритмична скала, за да се виждат и малките числа.</p>';
+  const tot=Math.max(.01,m.spend);
+  $('ads').innerHTML=m.ads.map(x=>{const c=x.impressions?x.clicks/x.impressions*100:0,cp=x.clicks?x.spend/x.clicks:0;
+    return `<div class="sv"><h3>${esc(x.name)}</h3><div class="row" style="margin-bottom:10px"><div class="lab"><span>Дял от бюджета</span><em>${Math.round(x.spend/tot*100)} %</em></div><div class="track"><div class="fill" style="width:${x.spend/tot*100}%;background:var(--gold)"></div></div></div><dl>
+    <dt>Разход</dt><dd>${eur(x.spend)}</dd><dt>Показвания</dt><dd>${n(x.impressions)}</dd><dt>Кликове</dt><dd>${n(x.clicks)}</dd>
+    <dt>CTR</dt><dd>${pct(c)}</dd><dt>Цена на клик</dt><dd>${eur(cp)}</dd><dt>Посещения на страницата</dt><dd>${n(x.lpv)}</dd></dl></div>`}).join('')+
+    '<p class="tag" style="grid-column:1/-1;margin:0">Сравняваме цената на заявка след около 2 седмици, не по-рано.</p>';
+}
+
+function renderGoogle(a){
+  const ctr=a.scImpr?a.scClicks/a.scImpr*100:0;
+  $('google-lead').textContent=`Сайтът се появи ${n(a.scImpr)} пъти в Google и ${n(a.scClicks)} души кликнаха`;
+  $('k-search').innerHTML=kpi(n(a.scClicks),'кликове от Google','<small>безплатно</small>','hero')+kpi(n(a.scImpr),'появявания в Google')+kpi(pct(ctr),'дял на кликовете')+kpi(D.search.position.toLocaleString('bg-BG'),'средна позиция',`<small>${esc(D.search.pages_period)}, 1 = най-отгоре</small>`);
+  bars($('scdays'),$('sclabels'),a.sc.map(x=>x[0]),d=>{const x=a.sc.find(y=>y[0]===d);return[{k:'g',v:x?x[1]:0}]},()=>'var(--gold)',
+    d=>{const x=a.sc.find(y=>y[0]===d);return `<b>${short(d)}</b><br>${x?x[1]:0} клика<br>${x?n(x[2]):0} появявания`});
+  $('q-sub').textContent='Най-честите търсения, '+D.search.pages_period;
+  $('queries').innerHTML='<thead><tr><th>Търсене</th><th class="n">Появявания</th><th class="n">Кликове</th><th class="n">Позиция</th></tr></thead><tbody>'+
+    D.search.queries.map(q=>`<tr><td>${esc(q[0])}<br><span class="tag">${qSvc(q[0])}</span></td><td class="n">${n(q[2])}</td><td class="n">${n(q[1])}</td><td class="n">${q[3].toLocaleString('bg-BG')}</td></tr>`).join('')+'</tbody>';
+  $('p-sub').textContent='Кликове и появявания по страница, '+D.search.pages_period;
+  const ps=SVC_ORDER.map(k=>{const r=D.search.pages.filter(x=>svcOf(x[0])===k);return[k,sum(r,x=>x[1]),sum(r,x=>x[2])]});
+  $('pages').innerHTML='<thead><tr><th>Услуга</th><th class="n">Появявания</th><th class="n">Кликове</th></tr></thead><tbody>'+
+    ps.map(([k,c,i])=>`<tr><td>${SVC[k]}</td><td class="n">${n(i)}</td><td class="n">${n(c)}</td></tr>`).join('')+'</tbody>';
+  const ai=D.search.ai;
+  if(ai){const actr=a.aiImpr?a.aiClicks/a.aiImpr*100:0;
+    $('gai-k').innerHTML=kpi(n(a.aiClicks),'клика към сайта','','hero')+kpi(n(a.aiImpr),'появявания в отговорите с ИИ')+kpi(pct(actr),'дял на кликовете');
+    const ap=SVC_ORDER.map(k=>{const r=ai.pages.filter(x=>svcOf(x[0])===k);return[k,sum(r,x=>x[1]),sum(r,x=>x[2])]});
+    $('gai-pages').innerHTML='<thead><tr><th>Услуга ('+esc(D.search.pages_period)+')</th><th class="n">Появявания</th><th class="n">Кликове</th></tr></thead><tbody>'+
+      ap.map(([k,c,i])=>`<tr><td>${SVC[k]}</td><td class="n">${n(i)}</td><td class="n">${n(c)}</td></tr>`).join('')+'</tbody>'}
+  else $('c-gai').hidden=true;
+  const g=D.gbp;
+  $('gbp').innerHTML=`<div class="sv"><h3>Оценка</h3><div class="stars">${g.rating.toLocaleString('bg-BG',{minimumFractionDigits:1})} <span>★★★★★</span></div><p style="font-size:14px;color:var(--body)">${n(g.reviews)} отзива в Google</p></div>`+
+    g.months.map(m=>`<div class="sv"><h3>${esc(m.label)}${m.through?` <span class="tag">(до ${esc(m.through)})</span>`:''}</h3><dl>
+      <dt>Действия от профила</dt><dd>${n(m.interactions)}</dd><dt>Поискан маршрут</dt><dd>${n(m.directions)}</dd><dt>Кликове към сайта</dt><dd>${n(m.web)}</dd><dt>Обаждания</dt><dd>${n(m.calls)}</dd></dl></div>`).join('');
+  const sv=a.visitsBy.social||0,si=a.intentsBy.social||0;
+  $('k-social').innerHTML=kpi(n(sv),'посещения на сайта')+kpi(n(si),'кликове за записване','<small>„Запази час“, телефон, Viber</small>');
+}
+
+let W;
+function renderChips(){$('chips').innerHTML=W.map(w=>`<button class="chip" type="button" data-k="${w.key}" aria-pressed="${w.key===R.key}">${esc(w.label)}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{R=W.find(w=>w.key===b.dataset.k);try{localStorage.setItem('ss-range',R.key)}catch(e){};renderAll()}))}
+function renderAll(){renderChips();const a=agg(R),p=prevAgg(R);renderOverview(a,p);renderMeta(a);renderGoogle(a)}
+function route(){const h=(location.hash||'#overview').slice(1);const t=['overview','meta','google'].includes(h)?h:'overview';
+  ['overview','meta','google'].forEach(k=>{$(k).hidden=k!==t;$('tab-'+k).setAttribute('aria-selected',k===t)});hide()}
+addEventListener('hashchange',route);
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d;SRC_ORDER=SRC_ALL.filter(k=>k!=='other'||D.traffic.some(x=>x[1]===k)||D.intents.some(x=>x[1]===k));W=weeks();let k=null;try{k=localStorage.getItem('ss-range')}catch(e){}
+  R=W.find(w=>w.key===k)||W[0];
+  $('loading').remove();renderAll();route();
+  const u=new Date(D.updated);
+  $('foot').innerHTML=`Данни: Meta Ads Manager, Google Analytics, Google Search Console, профил в Google. Обновено на ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}. Таблото се обновява всеки понеделник.`;
+}).catch(()=>{$('loading').textContent='Данните не можаха да се заредят. Опитайте отново по-късно.'});
+}
+</script>
+</body>
+</html>
