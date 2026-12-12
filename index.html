@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color
 
     <div class="grid2" style="margin-bottom:16px">
       <div class="card" id="c-intent-src">
-        <h2>Кликове за записване</h2>
+        <h2>Кликове за резервация</h2>
         <p class="sub">„Запази час“, телефон и Viber, по източник</p>
         <div class="rows" id="intent-src"></div>
       </div>
@@ -154,13 +154,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color
 
     <div class="card" id="c-services">
       <h2>По услуги</h2>
-      <p class="sub">Посещения на страницата на всяка услуга и кликове за записване от нея</p>
+      <p class="sub">Посещения на страницата на всяка услуга и кликове за резервация от нея</p>
       <div class="svc" id="services"></div>
     </div>
 
     <details id="c-limits">
       <summary>Какво не виждаме</summary>
-      <p><b>Самото записване в Studio 24.</b> Системата за запазване на час не споделя данни, затова броим най-близките стъпки, които виждаме: клик „Запази час“, телефон или Viber; „започнато онлайн записване“ (докосване на системата за записване); „вероятно онлайн записване“ (поне 3 стъпки в системата, колкото са нужни за един час). Вероятните не са сигурни: връщане назад или влизане в профила също се броят като стъпка. Услугата не се вижда.</p>
+      <p><b>Самата резервация в Studio 24.</b> Системата за запазване на час не споделя данни, затова броим най-близките стъпки, които виждаме: клик „Запази час“, телефон или Viber; „започната онлайн резервация“ (докосване на системата за резервация); „вероятна онлайн резервация“ (поне 3 стъпки в системата, колкото са нужни за един час). Вероятните не са сигурни: връщане назад или влизане в профила също се броят като стъпка. Услугата не се вижда.</p>
       <p><b>Хората, които отказват бисквитките.</b> Те не се броят нито от Google Analytics, нито от Meta. Пример: търсачката Google отчита <span id="lim-sc"></span> клика към сайта, а Analytics вижда само <span id="lim-ga"></span> посещения от Google. Затова в „посещения на сайта“ добавяме тези от Google, които Analytics не вижда. Хората от другите източници, отказали бисквитките, не могат да се преброят, затова пишем „+“: истинското число е по-високо.</p>
       <p><b>Малки числа.</b> При 4 € на ден една седмица може да е много различна от следващата. Важна е посоката за няколко седмици.</p>
     </details>
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color
     <div class="kpis" id="k-meta"></div>
     <div class="grid2" style="margin-bottom:16px">
       <div class="card" id="c-funnel">
-        <h2>От рекламата до записването</h2>
+        <h2>От рекламата до резервацията</h2>
         <p class="sub">Колко хора остават на всяка стъпка</p>
         <div class="funnel" id="funnel"></div>
       </div>
@@ -324,13 +324,13 @@ function dayList(r){const a=[];for(let d=pd(r.from);d<=pd(r.to);d=add(d,1))a.pus
 function renderOverview(a,p){
   const s=D.summary||{};
   const wk=R.key!=='all'&&s.week?s.week[R.key]:null,own=R.key==='all'||!!wk;
-  $('headline').textContent=R.key==='all'?(s.headline||''):(wk?.headline||`${short(R.from)} – ${short(R.to)}: ${n(a.visits)} преброени посещения и ${n(a.intents)} клика за записване`);
+  $('headline').textContent=R.key==='all'?(s.headline||''):(wk?.headline||`${short(R.from)} – ${short(R.to)}: ${n(a.visits)} преброени посещения и ${n(a.intents)} клика за резервация`);
   const pts=R.key==='all'?(s.points||[]):(wk?.points||[]);
   $('notes').innerHTML=pts.map(t=>`<li>${esc(t)}</li>`).join('');$('c-notes').hidden=!pts.length;
   const gv=a.visitsBy.google||0,hidden=Math.max(0,a.scClicks-gv),est=a.visits+hidden;
   $('k-over').innerHTML=
     kpi(n(est)+'+','посещения на сайта',`<small>${n(a.visits)} преброени (всички източници) + ${n(hidden)} от Google без бисквитки + още от другите източници без бисквитки (не могат да се преброят)</small>`)+
-    kpi(n(a.intents),'кликове за записване',(delta(a.intents,p?.intents)||'<small>„Запази час“, телефон, Viber</small>')+(a.started?`<small>и ${n(a.started)} започнати онлайн записвания (броим ги от 12 дек)</small>`:'')+(a.showProb?`<small>${n(a.probable)} вероятни онлайн записвания (от ${short(D.probable_from)}, виж „Какво не виждаме“)</small>`:''),'hero')+
+    kpi(n(a.intents),'кликове за резервация',(delta(a.intents,p?.intents)||'<small>„Запази час“, телефон, Viber</small>')+(a.started?`<small>и ${n(a.started)} започнати онлайн резервации (броим ги от 12 дек)</small>`:'')+(a.showProb?`<small>${n(a.probable)} вероятни онлайн резервации (от ${short(D.probable_from)}, виж „Какво не виждаме“)</small>`:''),'hero')+
     kpi(n(a.scClicks),'от тях дошли от Google',`<small>търсачката, безплатно (${n(gv)} от тях са сред преброените)</small>`)+
     kpi(a.meta?eur(a.meta.spend):'—','разход за реклама',a.meta?`<small>Meta, ${short(a.meta.from)} – ${short(a.meta.to)}, без ДДС</small>`:'<small>рекламата започна на 10 дек</small>');
   const days=dayList(R);
@@ -342,16 +342,16 @@ function renderOverview(a,p){
   $('days-sub').textContent=`${n(a.visits)} посещения от хора, приели бисквитките (Google Analytics), по източник`;
   $('ai-k').innerHTML=kpi(n(a.aiClicks),'клика от отговорите с ИИ в Google',`<small>показан ${n(a.aiImpr)} пъти в тези отговори</small>`)+
     kpi(n(a.visitsBy.ai||0),'посещения от ChatGPT и др.','<small>приели бисквитките</small>')+
-    kpi(n(a.intentsBy.ai||0),'кликове за записване от ChatGPT и др.','','hero');
+    kpi(n(a.intentsBy.ai||0),'кликове за резервация от ChatGPT и др.','','hero');
   $('legend').innerHTML=SRC_ORDER.map(k=>`<span><i style="background:var(--s-${k})"></i>${SRC[k]} · ${n(a.visitsBy[k]||0)}</span>`).join('');
   const mx=Math.max(1,...SRC_ORDER.map(k=>a.intentsBy[k]||0));
   $('intent-src').innerHTML=SRC_ORDER.map(k=>{const v=a.intentsBy[k]||0;
     return `<div class="row"><div class="lab"><span><i style="background:var(--s-${k})"></i>${SRC[k]}</span><em>${n(v)}</em></div><div class="track"><div class="fill" style="width:${v?Math.max(3,v/mx*100):0}%;background:var(--s-${k})"></div></div></div>`}).join('')+
-    (a.intents?'':'<p class="empty">Няма кликове за записване в този период.</p>');
+    (a.intents?'':'<p class="empty">Няма кликове за резервация в този период.</p>');
   const scP=D.search.pages.reduce((o,x)=>(o[svcOf(x[0])]=(o[svcOf(x[0])]||0)+x[1],o),{});
   $('services').innerHTML=SVC_ORDER.map(k=>`<div class="sv"><h3>${SVC[k]}</h3><dl>
     <dt>Посещения на страниците</dt><dd>${n(a.pvSvc[k]||0)}</dd>
-    <dt>Кликове за записване</dt><dd>${n(a.intentsSvc[k]||0)}</dd>
+    <dt>Кликове за резервация</dt><dd>${n(a.intentsSvc[k]||0)}</dd>
     <dt>Кликове от Google</dt><dd>${n(scP[k]||0)}</dd>
     ${k==='nails'?`<dt>Посещения от рекламата</dt><dd>${n(a.metaLand.nails||0)}</dd>`:''}
     </dl>${k==='nails'?'<p>Рекламата в момента е само за маникюр.</p>':k==='gen'?'<p>Кликове от началната страница, контакти и „За нас“.</p>':''}</div>`).join('')+
@@ -377,7 +377,7 @@ function renderMeta(a){
     kpi(n(m.lpv),'посещения на страницата','<small>приели бисквитките</small>')+
     kpi(n(m.leads),'заявки от рекламата',days<7?'<span class="badge na">рано за оценка</span>':st(m.leads>=5,m.leads<5,'добре','под целта',''),'hero')+
     kpi(cpl==null?'—':eur(cpl),'цена на заявка',cpl==null?'<small>още няма заявки</small>':st(cpl<=6,cpl>10,'добре','скъпо','средно'))+
-    (a.showProb?kpi(n(a.probableBy.meta||0),'вероятни онлайн записвания от рекламата',`<small>броим ги от ${short(D.probable_from)}; не е сигурно, че са завършени</small>`):'');
+    (a.showProb?kpi(n(a.probableBy.meta||0),'вероятни онлайн резервации от рекламата',`<small>броим ги от ${short(D.probable_from)}; не е сигурно, че са завършени</small>`):'');
   const steps=[[m.impressions,'Показвания','колко пъти се появи рекламата'],[m.clicks,'Кликове към сайта','докоснаха рекламата'],[m.lpv,'Посещения на страницата','страницата се отвори и бисквитките са приети'],[m.leads,'Заявки','„Запази час“, телефон или Viber']];
   const mx=Math.max(1,m.impressions),lg=v=>v?Math.max(2,Math.log10(v+1)/Math.log10(mx+1)*100):0;
   $('funnel').innerHTML=steps.map(([v,l,s])=>`<div class="fstep"><div class="lab"><span>${l}</span><b>${n(v)}</b></div><div class="bar" style="width:${lg(v)}%;${v?"":"min-width:0"}"></div><small>${s}</small></div>`).join('')+
@@ -416,7 +416,7 @@ function renderGoogle(a){
     g.months.map(m=>`<div class="sv"><h3>${esc(m.label)}${m.through?` <span class="tag">(до ${esc(m.through)})</span>`:''}</h3><dl>
       <dt>Действия от профила</dt><dd>${n(m.interactions)}</dd><dt>Поискан маршрут</dt><dd>${n(m.directions)}</dd><dt>Кликове към сайта</dt><dd>${n(m.web)}</dd><dt>Обаждания</dt><dd>${n(m.calls)}</dd></dl></div>`).join('');
   const sv=a.visitsBy.social||0,si=a.intentsBy.social||0;
-  $('k-social').innerHTML=kpi(n(sv),'посещения на сайта')+kpi(n(si),'кликове за записване','<small>„Запази час“, телефон, Viber</small>');
+  $('k-social').innerHTML=kpi(n(sv),'посещения на сайта')+kpi(n(si),'кликове за резервация','<small>„Запази час“, телефон, Viber</small>');
 }
 
 let W;
