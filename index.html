@@ -160,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:12px;color
 
     <details id="c-limits">
       <summary>Какво не виждаме</summary>
-      <p><b>Самото записване в Studio 24.</b> Системата за запазване на час не споделя данни, затова броим последната стъпка, която виждаме: клик „Запази час“, телефон или Viber.</p>
+      <p><b>Самото записване в Studio 24.</b> Системата за запазване на час не споделя данни, затова броим най-близките стъпки, които виждаме: клик „Запази час“, телефон или Viber; „започнато онлайн записване“ (докосване на системата за записване); „вероятно онлайн записване“ (поне 3 стъпки в системата, колкото са нужни за един час). Вероятните не са сигурни: връщане назад или влизане в профила също се броят като стъпка. Услугата не се вижда.</p>
       <p><b>Хората, които отказват бисквитките.</b> Те не се броят нито от Google Analytics, нито от Meta. Пример: търсачката Google отчита <span id="lim-sc"></span> клика към сайта, а Analytics вижда само <span id="lim-ga"></span> посещения от Google. Затова в „посещения на сайта“ добавяме тези от Google, които Analytics не вижда. Хората от другите източници, отказали бисквитките, не могат да се преброят, затова пишем „+“: истинското число е по-високо.</p>
       <p><b>Малки числа.</b> При 4 € на ден една седмица може да е много различна от следващата. Важна е посоката за няколко седмици.</p>
     </details>
@@ -275,13 +275,13 @@ const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
 
 function agg(r){
   const tr=D.traffic.filter(x=>inR(x[0],r)),itAll=D.intents.filter(x=>inR(x[0],r)),pv=D.pageviews.filter(x=>inR(x[0],r));
-  const it=itAll.filter(x=>x[2]!=='booking'),bk=itAll.filter(x=>x[2]==='booking');
+  const it=itAll.filter(x=>x[2]!=='booking'&&x[2]!=='probable'),bk=itAll.filter(x=>x[2]==='booking'),pb=itAll.filter(x=>x[2]==='probable');
   const sc=D.search.daily.filter(x=>inR(x[0],r)),aid=(D.search.ai?.daily||[]).filter(x=>inR(x[0],r));
   const mw=D.meta.weeks.filter(w=>inR(w.from,r)||inR(w.to,r));
   const by=(a,k,v)=>a.reduce((o,x)=>(o[k(x)]=(o[k(x)]||0)+v(x),o),{});
   return{
     visits:sum(tr,x=>x[3]),visitsBy:by(tr,x=>x[1],x=>x[3]),
-    started:sum(bk,x=>x[4]),
+    started:sum(bk,x=>x[4]),probable:sum(pb,x=>x[4]),probableBy:by(pb,x=>x[1],x=>x[4]),showProb:!!D.probable_from&&r.to>=D.probable_from,
     intents:sum(it,x=>x[4]),intentsBy:by(it,x=>x[1],x=>x[4]),intentsSvc:by(it,x=>svcOf(x[3]),x=>x[4]),
     pvSvc:by(pv,x=>svcOf(x[2]),x=>x[3]),metaLand:by(tr.filter(x=>x[1]==='meta'),x=>svcOf(x[2]),x=>x[3]),
     scClicks:sum(sc,x=>x[1]),scImpr:sum(sc,x=>x[2]),sc,
@@ -330,7 +330,7 @@ function renderOverview(a,p){
   const gv=a.visitsBy.google||0,hidden=Math.max(0,a.scClicks-gv),est=a.visits+hidden;
   $('k-over').innerHTML=
     kpi(n(est)+'+','посещения на сайта',`<small>${n(a.visits)} преброени (всички източници) + ${n(hidden)} от Google без бисквитки + още от другите източници без бисквитки (не могат да се преброят)</small>`)+
-    kpi(n(a.intents),'кликове за записване',(delta(a.intents,p?.intents)||'<small>„Запази час“, телефон, Viber</small>')+(a.started?`<small>и ${n(a.started)} започнати онлайн записвания (броим ги от 12 дек)</small>`:''),'hero')+
+    kpi(n(a.intents),'кликове за записване',(delta(a.intents,p?.intents)||'<small>„Запази час“, телефон, Viber</small>')+(a.started?`<small>и ${n(a.started)} започнати онлайн записвания (броим ги от 12 дек)</small>`:'')+(a.showProb?`<small>${n(a.probable)} вероятни онлайн записвания (от ${short(D.probable_from)}, виж „Какво не виждаме“)</small>`:''),'hero')+
     kpi(n(a.scClicks),'от тях дошли от Google',`<small>търсачката, безплатно (${n(gv)} от тях са сред преброените)</small>`)+
     kpi(a.meta?eur(a.meta.spend):'—','разход за реклама',a.meta?`<small>Meta, ${short(a.meta.from)} – ${short(a.meta.to)}, без ДДС</small>`:'<small>рекламата започна на 10 дек</small>');
   const days=dayList(R);
@@ -376,7 +376,8 @@ function renderMeta(a){
     kpi(eur(cpc),'цена на клик',st(cpc<=0.5,cpc>1,'много добре','скъпо','средно'))+
     kpi(n(m.lpv),'посещения на страницата','<small>приели бисквитките</small>')+
     kpi(n(m.leads),'заявки от рекламата',days<7?'<span class="badge na">рано за оценка</span>':st(m.leads>=5,m.leads<5,'добре','под целта',''),'hero')+
-    kpi(cpl==null?'—':eur(cpl),'цена на заявка',cpl==null?'<small>още няма заявки</small>':st(cpl<=6,cpl>10,'добре','скъпо','средно'));
+    kpi(cpl==null?'—':eur(cpl),'цена на заявка',cpl==null?'<small>още няма заявки</small>':st(cpl<=6,cpl>10,'добре','скъпо','средно'))+
+    (a.showProb?kpi(n(a.probableBy.meta||0),'вероятни онлайн записвания от рекламата',`<small>броим ги от ${short(D.probable_from)}; не е сигурно, че са завършени</small>`):'');
   const steps=[[m.impressions,'Показвания','колко пъти се появи рекламата'],[m.clicks,'Кликове към сайта','докоснаха рекламата'],[m.lpv,'Посещения на страницата','страницата се отвори и бисквитките са приети'],[m.leads,'Заявки','„Запази час“, телефон или Viber']];
   const mx=Math.max(1,m.impressions),lg=v=>v?Math.max(2,Math.log10(v+1)/Math.log10(mx+1)*100):0;
   $('funnel').innerHTML=steps.map(([v,l,s])=>`<div class="fstep"><div class="lab"><span>${l}</span><b>${n(v)}</b></div><div class="bar" style="width:${lg(v)}%;${v?"":"min-width:0"}"></div><small>${s}</small></div>`).join('')+
