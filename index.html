@@ -432,7 +432,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   R=W.find(w=>w.key===k)||W[0];
   $('loading').remove();renderAll();route();
   const u=new Date(D.updated);
-  $('foot').innerHTML=`Данни: Meta Ads Manager, Google Analytics, Google Search Console, профил в Google. Обновено на ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}. Таблото се обновява всеки понеделник.`;
+  $('foot').innerHTML=`Данни: Meta Ads Manager, Google Analytics, Google Search Console, профил в Google. Данни до ${short(D.to)}. Обновено на ${u.getDate()} ${MON[u.getMonth()]} ${u.getFullYear()}. Таблото се обновява всеки понеделник.`;
 }).catch(()=>{$('loading').textContent='Данните не можаха да се заредят. Опитайте отново по-късно.'});
 }
 </script>
