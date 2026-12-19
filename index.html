@@ -278,6 +278,9 @@ function agg(r){
   const it=itAll.filter(x=>x[2]!=='booking'&&x[2]!=='probable'),bk=itAll.filter(x=>x[2]==='booking'),pb=itAll.filter(x=>x[2]==='probable');
   const sc=D.search.daily.filter(x=>inR(x[0],r)),aid=(D.search.ai?.daily||[]).filter(x=>inR(x[0],r));
   const mw=D.meta.weeks.filter(w=>inR(w.from,r)||inR(w.to,r));
+  // Reach cannot be added week by week (the same people come back): for several weeks, use the real total read in Meta (meta.totals).
+  const mt=mw.length>1?(D.meta.totals||[]).find(t=>t.from===mw[0].from&&t.to===mw[mw.length-1].to):null;
+  const reach=mw.length===1?mw[0].reach:mt?mt.reach:null,freq=mw.length===1?mw[0].frequency:mt?mt.frequency:null;
   const by=(a,k,v)=>a.reduce((o,x)=>(o[k(x)]=(o[k(x)]||0)+v(x),o),{});
   return{
     visits:sum(tr,x=>x[3]),visitsBy:by(tr,x=>x[1],x=>x[3]),
@@ -286,9 +289,9 @@ function agg(r){
     pvSvc:by(pv,x=>svcOf(x[2]),x=>x[3]),metaLand:by(tr.filter(x=>x[1]==='meta'),x=>svcOf(x[2]),x=>x[3]),
     scClicks:sum(sc,x=>x[1]),scImpr:sum(sc,x=>x[2]),sc,
     aiClicks:sum(aid,x=>x[1]),aiImpr:sum(aid,x=>x[2]),
-    meta:mw.length?{spend:sum(mw,w=>w.spend),impressions:sum(mw,w=>w.impressions),reach:sum(mw,w=>w.reach),
+    meta:mw.length?{spend:sum(mw,w=>w.spend),impressions:sum(mw,w=>w.impressions),reach,
       clicks:sum(mw,w=>w.clicks),lpv:sum(mw,w=>w.lpv),leads:sum(mw,w=>w.leads),tests:sum(mw,w=>w.site_leads_tests||0),
-      freq:mw.length===1?mw[0].frequency:sum(mw,w=>w.impressions)/Math.max(1,sum(mw,w=>w.reach)),
+      freq,
       from:mw[0].from,to:mw[mw.length-1].to,ads:mergeAds(mw)}:null,
     tr,it
   };
@@ -366,11 +369,12 @@ function renderMeta(a){
   if(!m){$('meta-lead').textContent='Рекламата започна на 10 декември. За този период няма данни.';$('k-meta').innerHTML='';$('funnel').innerHTML='';$('ads').innerHTML='<p class="empty">Няма данни.</p>';return}
   const ctr=m.impressions?m.clicks/m.impressions*100:0,cpc=m.clicks?m.spend/m.clicks:0,cpl=m.leads?m.spend/m.leads:null;
   const days=Math.round((pd(m.to)-pd(m.from))/864e5)+1;
-  $('meta-lead').textContent=`${days} ${days===1?'ден':'дни'} реклама: ${n(m.reach)} души я видяха, ${n(m.clicks)} кликнаха към сайта`;
+  const hasR=m.reach!=null,hasF=m.freq!=null;
+  $('meta-lead').textContent=`${days} ${days===1?'ден':'дни'} реклама: `+(hasR?`${n(m.reach)} души я видяха, `:'')+`${n(m.clicks)} кликнаха към сайта`;
   $('k-meta').innerHTML=
     kpi(eur(m.spend),'разход',`<small>${short(m.from)} – ${short(m.to)}, без ДДС</small>`)+
-    kpi(n(m.reach),'души видяха рекламата',`<small>${n(m.impressions)} показвания</small>`)+
-    kpi(m.freq.toLocaleString('bg-BG',{maximumFractionDigits:2}),'честота',st(m.freq<3,m.freq>4,'добре','рекламата омръзва','за наблюдение'))+
+    kpi(hasR?n(m.reach):'—','души видяха рекламата',`<small>${n(m.impressions)} показвания${hasR?'':'; общият брой за периода още не е отчетен'}</small>`)+
+    kpi(hasF?m.freq.toLocaleString('bg-BG',{maximumFractionDigits:2}):'—','честота',hasF?st(m.freq<3,m.freq>4,'добре','рекламата омръзва','за наблюдение'):'<span class="badge na">няма данни</span>')+
     kpi(n(m.clicks),'кликове към сайта','<small>само кликове по линка</small>')+
     kpi(pct(ctr),'CTR',st(ctr>=1,ctr<0.8,'много добре','слабо','средно'))+
     kpi(eur(cpc),'цена на клик',st(cpc<=0.5,cpc>1,'много добре','скъпо','средно'))+
